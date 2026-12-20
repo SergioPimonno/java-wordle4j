@@ -18,6 +18,11 @@ public class WordleGame {
     private int steps = 6;
     private boolean won;
 
+    private static final char CORRECT_CHAR = '+';
+    private static final char CORRECT_CHAR_WRONG_PLACE = '^';
+    private static final char WRONG_CHAR = '-';
+    private static final char EMPTY_CHAR = ' ';
+
     public WordleGame(PrintWriter log, WordleDictionary dictionary) throws IncorrectGameLoadingException {
         this(log, dictionary, generateAnswer(dictionary));
     }
@@ -71,21 +76,21 @@ public class WordleGame {
 
         for (int i = 0; i < guess.length(); i++) {
             if (guess.charAt(i) == remaining[i]) {
-                result.append('+');
-                remaining[i] = ' ';
+                result.append(CORRECT_CHAR);
+                remaining[i] = EMPTY_CHAR;
             } else {
-                result.append('-');
+                result.append(WRONG_CHAR);
             }
         }
 
         for (int i = 0; i < guess.length(); i++) {
-            if (result.charAt(i) == '+') {
+            if (result.charAt(i) == CORRECT_CHAR) {
                 continue;
             }
             for (int j = 0; j < remaining.length; j++) {
                 if (guess.charAt(i) == remaining[j]) {
-                    result.setCharAt(i, '^');
-                    remaining[j] = ' ';
+                    result.setCharAt(i, CORRECT_CHAR_WRONG_PLACE);
+                    remaining[j] = EMPTY_CHAR;
                     break;
                 }
             }
